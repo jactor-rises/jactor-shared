@@ -10,25 +10,6 @@ group = "com.github.jactor-rises"
 val cliVersion = providers.gradleProperty("version").orNull?.trim()
 version = cliVersion.takeIf { !it.isNullOrBlank() } ?: "4.0.0-SNAPSHOT"
 
-publishing {
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/OWNER/REPOSITORY")
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-        }
-    }
-
-    publications {
-        register<MavenPublication>("gpr") {
-            from(components["java"])
-        }
-    }
-}
-
 dependencies {
     api(libs.swagger.annotations)
     implementation(libs.jackson.databind)
@@ -88,52 +69,30 @@ tasks {
 }
 
 publishing {
-    publications {
-        create<MavenPublication>("mavenJava") {
-            from(components["java"])
-            groupId = project.group.toString()
-            artifactId = project.name
-            version = project.version.toString()
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/jactor-rises/jactor-shared")
 
-            pom {
-                name.set("jactor-shared")
-                description.set("Shared library for Jactor Rises")
-                url.set("https://github.com/jactor-rises/jactor-shared")
-
-                licenses {
-                    license {
-                        name.set("The Apache License, Version 2.0")
-                        url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
-                    }
-                }
-
-                developers {
-                    developer {
-                        id.set("jactor-rises")
-                        name.set("Jactor Rises")
-                        email.set("contact@jactor-rises.com")
-                    }
-                }
-
-                scm {
-                    connection.set("scm:git:https://github.com/jactor-rises/jactor-shared.git")
-                    developerConnection.set("scm:git:https://github.com/jactor-rises/jactor-shared.git")
-                    url.set("https://github.com/jactor-rises/jactor-shared")
-                }
+            credentials {
+                username = System.getenv("GITHUB_USERNAME")
+                password = System.getenv("GITHUB_TOKEN")
             }
         }
     }
 
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            val repo = System.getenv("GITHUB_REPOSITORY") ?: "jactor-rises/jactor-shared"
-            url = uri("https://maven.pkg.github.com/$repo")
+    publications {
+        register<MavenPublication>("gpr") {
+            from(components["java"])
 
-            credentials {
-                username = System.getenv("GITHUB_ACTOR") ?: project.findProperty("gpr.user") as? String
-                password = System.getenv("GITHUB_TOKEN") ?: project.findProperty("gpr.key") as? String
-            }
+            groupId = project.group.toString()
+            artifactId = project.name
+            version = providers.exec {
+                commandLine("git", "describe", "--abbrev=0")
+                isIgnoreExitValue = true
+            }.standardOutput.asText.map { output ->
+                output.trim().removePrefix("v").ifEmpty { project.version.toString() }
+            }.get()
         }
     }
 }
