@@ -4,7 +4,7 @@
         "config:recommended",
         ":semanticCommits"
     ],
-    "commitMessagePrefix": "#62: ",
+    "commitMessagePrefix": "#54: ",
     "platformAutomerge": false,
     "automergeType": "pr",
     "timezone": "Europe/Oslo",
