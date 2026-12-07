@@ -5,15 +5,24 @@ junit-platform = "6.1.3"
 jvm = "25"
 kotlin = "2.5.0"
 ktlint = "14.2.0"
+mockk = "1.14.13"
+spring-boot = "4.2.0"
 swagger-api = "2.2.56"
 versions-plugin = "0.67.0"
 
 [libraries]
-assertk = { module = "com.willowtreeapps.assertk:assertk-jvm", version.ref = "assertk" }
 jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson3" }
+reactor-core = { module = "io.projectreactor:reactor-core" }
+spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+spring-security-crypto = { module = "org.springframework.security:spring-security-crypto" }
+spring-security-oauth2-jose = { module = "org.springframework.security:spring-security-oauth2-jose" }
+swagger-annotations = { module = "io.swagger.core.v3:swagger-annotations-jakarta", version.ref = "swagger-api" }
+
+# test
+assertk = { module = "com.willowtreeapps.assertk:assertk-jvm", version.ref = "assertk" }
+io-mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-platform" }
 junit-platform-suite = { module = "org.junit.platform:junit-platform-suite", version.ref = "junit-platform" }
-swagger-annotations = { module = "io.swagger.core.v3:swagger-annotations-jakarta", version.ref = "swagger-api" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

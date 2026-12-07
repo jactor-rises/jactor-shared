@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.ktlint)
     alias(libs.plugins.versions)
     `maven-publish`
+    application
 }
 
 group = "com.github.jactor-rises"
@@ -12,11 +13,21 @@ version = cliVersion.takeIf { !it.isNullOrBlank() } ?: "4.0.0-SNAPSHOT"
 
 dependencies {
     api(libs.swagger.annotations)
+    implementation(platform(libs.spring.boot.dependencies))
+
     implementation(libs.jackson.databind)
+    implementation(libs.spring.security.crypto)
+    implementation(libs.spring.security.oauth2.jose)
 
     testImplementation(libs.assertk)
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.junit.platform.suite)
+    testImplementation(libs.io.mockk)
+    testImplementation(libs.reactor.core)
+}
+
+application {
+    mainClass = "com.github.jactor.rises.shared.JwtTokenProviderKt"
 }
 
 java {
