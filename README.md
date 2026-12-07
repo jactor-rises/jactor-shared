@@ -23,6 +23,10 @@ Command objects used for manipulation the data model of jactor-persistence
 
 ObjectMapper for mapping json to/from dto and command objects
 
+## Security
+
+AuthorizationService for creating JWT token for authorization on `jactor-persistence`
+
 ## Misc
 
 | Kotlin file | Desription |
