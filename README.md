@@ -29,9 +29,9 @@ AuthorizationService for creating JWT token for authorization on `jactor-persist
 
 ## Misc
 
-| Kotlin file | Desription |
-|---|---|
-| `BooleanExtension.kt` | Kotlin extensions with callback according to boolean value |
-| `SpringBeanNames.kt` | Listing of bean names in a spring-context |
-| `StackTraceElementExtensions.kt` | Kotlin extensions on StackTraceElement operations |
-| `ThrowableExtensions.kt` | Kotlin extensions on Throwable operations |
+| Kotlin file                      | Desription                                                             |
+|----------------------------------|------------------------------------------------------------------------|
+| `MiscExtension.kt`               | Kotlin extensions with callback according to boolean or nullable value |
+| `SpringBeanNames.kt`             | Listing of bean names in a spring-context                              |
+| `StackTraceElementExtensions.kt` | Kotlin extensions on StackTraceElement operations                      |
+| `ThrowableExtensions.kt`         | Kotlin extensions on Throwable operations                              |
