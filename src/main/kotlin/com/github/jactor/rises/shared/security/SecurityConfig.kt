@@ -12,13 +12,15 @@ import java.nio.charset.StandardCharsets
 import javax.crypto.SecretKey
 import javax.crypto.spec.SecretKeySpec
 
-class SecurityConfig {
-    fun jwtDecoder(jwtSecret: String): ReactiveJwtDecoder = NimbusReactiveJwtDecoder
+class SecurityConfig(
+    jwtSecret: String,
+) {
+    val passwordEncoder: PasswordEncoder = BCryptPasswordEncoder()
+    val jwtEncoder: JwtEncoder = NimbusJwtEncoder(ImmutableSecret(secretKey(jwtSecret)))
+    val jwtDecoder: ReactiveJwtDecoder = NimbusReactiveJwtDecoder
         .withSecretKey(secretKey(jwtSecret))
         .macAlgorithm(MacAlgorithm.HS256)
         .build()
-
-    fun jwtEncoder(jwtSecret: String): JwtEncoder = NimbusJwtEncoder(ImmutableSecret(secretKey(jwtSecret)))
 
     private fun secretKey(jwtSecret: String): SecretKey {
         val secretBytes = jwtSecret.toByteArray(StandardCharsets.UTF_8)
@@ -29,8 +31,6 @@ class SecurityConfig {
 
         return SecretKeySpec(secretBytes, "HmacSHA256")
     }
-
-    fun passwordEncoder(): PasswordEncoder = BCryptPasswordEncoder()
 
     companion object {
         private const val MINIMUM_SECRET_BYTES = 32

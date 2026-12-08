@@ -6,7 +6,6 @@ import assertk.assertions.isNull
 import assertk.assertions.isTrue
 import io.mockk.every
 import io.mockk.mockk
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -61,24 +60,19 @@ internal class AuthenticationServiceTest {
     @Nested
     inner class AuthenticationServiceModelIntegrationClass {
         private val jactorPassword = "very-secret"
-        private val jwtSecretLabel = "JWT_SECRET"
-        private val securityConfig = SecurityConfig()
+        private val securityConfig = SecurityConfig(
+            jwtSecret = "test-jwt-secret-0123456789abcdef",
+        )
+
         private lateinit var authenticationService: AuthenticationService
 
         @BeforeEach
         fun `init service when environment has existing jwt-secret and password hash`() {
-            val envMap = System.getenv()
-            assumeTrue(envMap.keys.contains(jwtSecretLabel))
-
             authenticationService = AuthenticationServiceBean(
-                jactorPasswordHash = securityConfig.passwordEncoder().encode(jactorPassword) ?: fail { "???" },
-                jwtEncoder = securityConfig.jwtEncoder(jwtSecret = fetchExistingVariable(label = jwtSecretLabel)),
-                passwordEncoder = securityConfig.passwordEncoder(),
+                jactorPasswordHash = securityConfig.passwordEncoder.encode(jactorPassword) ?: fail { "???" },
+                jwtEncoder = securityConfig.jwtEncoder,
+                passwordEncoder = securityConfig.passwordEncoder,
             )
-        }
-
-        private fun fetchExistingVariable(envMap: Map<String, String> = System.getenv(), label: String): String {
-            return envMap.getOrElse(key = label) { fail { "Missing environment variable $label" } }
         }
 
         @Test
@@ -89,9 +83,7 @@ internal class AuthenticationServiceTest {
             ) ?: fail { "Authentication failed???" }
 
             val encodingResult = runCatching {
-                securityConfig.jwtDecoder(
-                    jwtSecret = fetchExistingVariable(label = jwtSecretLabel),
-                ).decode(jwtToken.tokenValue).block()
+                securityConfig.jwtDecoder.decode(jwtToken.tokenValue).block()
             }
 
             assertThat(encodingResult.isSuccess).isTrue()
@@ -100,9 +92,9 @@ internal class AuthenticationServiceTest {
         @Test
         suspend fun `should have an invalid token when the token is expired`() {
             authenticationService = AuthenticationServiceBean(
-                jactorPasswordHash = securityConfig.passwordEncoder().encode(jactorPassword) ?: fail { "???" },
-                jwtEncoder = securityConfig.jwtEncoder(jwtSecret = fetchExistingVariable(label = jwtSecretLabel)),
-                passwordEncoder = securityConfig.passwordEncoder(),
+                jactorPasswordHash = securityConfig.passwordEncoder.encode(jactorPassword) ?: fail { "???" },
+                jwtEncoder = securityConfig.jwtEncoder,
+                passwordEncoder = securityConfig.passwordEncoder,
                 issuedTimestamp = { Instant.now().minus(30, ChronoUnit.MINUTES) },
             )
 
@@ -112,9 +104,7 @@ internal class AuthenticationServiceTest {
             ) ?: fail { "Authentication failed???" }
 
             val encodingResult = runCatching {
-                securityConfig.jwtDecoder(
-                    jwtSecret = fetchExistingVariable(label = jwtSecretLabel),
-                ).decode(jwtToken.tokenValue).block()
+                securityConfig.jwtDecoder.decode(jwtToken.tokenValue).block()
             }
 
             assertThat(encodingResult.isFailure).isTrue()
