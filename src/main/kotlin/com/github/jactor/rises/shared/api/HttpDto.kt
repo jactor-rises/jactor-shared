@@ -4,7 +4,6 @@ import io.swagger.v3.oas.annotations.media.Schema
 import java.time.LocalDateTime
 import java.util.UUID
 
-@JvmRecord
 @Schema(description = "Metadata til en blog")
 data class BlogDto(
     @param:Schema(description = "Standard lagrede data") override val persistentDto: PersistentDto = PersistentDto(),
@@ -12,7 +11,6 @@ data class BlogDto(
     @param:Schema(description = "Id til bruker som presenterer bloggen") val userId: UUID? = null,
 ) : PersistentData
 
-@JvmRecord
 @Schema(description = "Metadata til et blogginnlegg")
 data class BlogEntryDto(
     @param:Schema(description = "Standard lagrede data") override val persistentDto: PersistentDto = PersistentDto(),
@@ -21,7 +19,6 @@ data class BlogEntryDto(
     @param:Schema(description = "Innlegg") val entry: String? = null,
 ) : PersistentData
 
-@JvmRecord
 @Schema(description = "Metadata til en gjestebok")
 data class GuestBookDto(
     @param:Schema(description = "Standard lagrede data") override val persistentDto: PersistentDto = PersistentDto(),
@@ -29,7 +26,6 @@ data class GuestBookDto(
     @param:Schema(description = "Id til bruker") val userId: UUID? = null,
 ) : PersistentData
 
-@JvmRecord
 @Schema(description = "Metadata til et gjestebok-innlegg")
 data class GuestBookEntryDto(
     @param:Schema(description = "Standard lagrede data") override val persistentDto: PersistentDto = PersistentDto(),
@@ -38,7 +34,6 @@ data class GuestBookEntryDto(
     @param:Schema(description = "Id til gjesteboka som har innlegget") val guestBookId: UUID? = null,
 ) : PersistentData
 
-@JvmRecord
 @Schema(description = "Metadata for bruker")
 data class UserDto(
     @param:Schema(description = "Standard lagrede data") override val persistentDto: PersistentDto = PersistentDto(),
@@ -57,7 +52,6 @@ enum class UserRole {
     MEMBER,
 }
 
-@JvmRecord
 @Schema(description = "Metadata for en person")
 data class PersonDto(
     @param:Schema(description = "Standard lagrede data") override val persistentDto: PersistentDto = PersistentDto(),
@@ -68,7 +62,6 @@ data class PersonDto(
     @param:Schema(description = "Etternavn") val surname: String = "",
 ) : PersistentData
 
-@JvmRecord
 @Schema(description = "Metadata for en adresse")
 data class AddressDto(
     @param:Schema(description = "Standard lagrede data") override val persistentDto: PersistentDto = PersistentDto(),
@@ -80,7 +73,6 @@ data class AddressDto(
     @param:Schema(description = "Postnnummer") val zipCode: String? = null,
 ) : PersistentData
 
-@JvmRecord
 @Schema(description = "Alle persistente data som er felles i jactor-modules")
 data class PersistentDto(
     @param:Schema(description = "Identifikator til lagrede data") val id: UUID? = null,
