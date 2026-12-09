@@ -16,6 +16,7 @@ dependencies {
     implementation(platform(libs.spring.boot.dependencies))
 
     implementation(libs.jackson.databind)
+    implementation(libs.jackson.module.kotlin)
     implementation(libs.spring.security.crypto)
     implementation(libs.spring.security.oauth2.jose)
 

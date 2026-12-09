@@ -12,6 +12,7 @@ versions-plugin = "0.67.0"
 
 [libraries]
 jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson3" }
+jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson3" }
 reactor-core = { module = "io.projectreactor:reactor-core" }
 spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
 spring-security-crypto = { module = "org.springframework.security:spring-security-crypto" }
