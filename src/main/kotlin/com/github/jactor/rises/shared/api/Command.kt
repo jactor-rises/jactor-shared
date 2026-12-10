@@ -4,8 +4,17 @@ import io.swagger.v3.oas.annotations.media.Schema
 import java.time.LocalDateTime
 import java.util.UUID
 
-@JvmRecord
-@Schema(description = "Metadata for creation of a user")
+@Schema(description = "Metadata for creation of an address")
+data class ChangeAddressCommand(
+    @param:Schema(description = "The id of the address to change") val addressId: UUID,
+    @param:Schema(description = "The first address line") val addressLine1: String? = null,
+    @param:Schema(description = "The second address line") val addressLine2: String? = null,
+    @param:Schema(description = "The third address line") val addressLine3: String? = null,
+    @param:Schema(description = "The zip code") val zipCode: String? = null,
+    @param:Schema(description = "The city") val city: String? = null,
+    @param:Schema(description = "The country") val country: String? = null,
+)
+
 data class CreateUserCommand(
     @param:Schema(description = "Possible id to the persons address") val addressId: UUID? = null,
     @param:Schema(description = "Possible id to the person represented by this user") val personId: UUID? = null,
@@ -59,7 +68,6 @@ data class CreateUserCommand(
     )
 }
 
-@JvmRecord
 @Schema(description = "Metadata for creation of a blog entry")
 data class CreateBlogEntryCommand(
     @param:Schema(description = "The blog where the entry is placed") val blogId: UUID? = null,
@@ -67,14 +75,12 @@ data class CreateBlogEntryCommand(
     @param:Schema(description = "The blog entry") val entry: String? = null,
 )
 
-@JvmRecord
 @Schema(description = "Metadata for creation of a guest book")
 data class CreateGuestBookCommand(
     @param:Schema(description = "The title of the guest book") val title: String? = null,
     @param:Schema(description = "The user id of the owner of the guest book") val userId: UUID? = null,
 )
 
-@JvmRecord
 @Schema(description = "Metadata for creation of a guest book entry")
 data class CreateGuestBookEntryCommand(
     @param:Schema(description = "The guest book where the entry is placed") val guestBookId: UUID? = null,
@@ -82,7 +88,6 @@ data class CreateGuestBookEntryCommand(
     @param:Schema(description = "The guest book entry") val entry: String? = null,
 )
 
-@JvmRecord
 @Schema(description = "Metadata for modification of a blog title")
 data class UpdateBlogTitleCommand(
     @param:Schema(description = "The id of the blog to update") val blogId: UUID? = null,
