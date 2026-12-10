@@ -4,6 +4,7 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import com.github.jactor.rises.shared.api.BlogDto
 import com.github.jactor.rises.shared.api.BlogEntryDto
+import com.github.jactor.rises.shared.api.ChangeAddressCommand
 import com.github.jactor.rises.shared.api.CreateBlogEntryCommand
 import com.github.jactor.rises.shared.api.CreateGuestBookCommand
 import com.github.jactor.rises.shared.api.CreateGuestBookEntryCommand
@@ -54,53 +55,53 @@ class JsonMapperTest {
                 zipCode = "12345",
                 city = "the big one",
                 country = "no",
-            ) to CreateUserCommand::class.java,
+            ),
             CreateBlogEntryCommand(
                 blogId = UUID.randomUUID(),
                 creatorName = "me",
                 entry = "life is good",
-            ) to CreateBlogEntryCommand::class.java,
+            ),
             CreateGuestBookCommand(
                 title = "once upon a time",
                 userId = UUID.randomUUID(),
-            ) to CreateGuestBookCommand::class.java,
+            ),
             CreateGuestBookEntryCommand(
                 guestBookId = UUID.randomUUID(),
                 creatorName = "visitor",
                 entry = "nice place you have here",
-            ) to CreateGuestBookEntryCommand::class.java,
+            ),
             UpdateBlogTitleCommand(
                 blogId = UUID.randomUUID(),
                 title = "a new dawn",
-            ) to UpdateBlogTitleCommand::class.java,
+            ),
             BlogDto(
                 persistentDto = initPersistentDto(),
                 title = "my blog",
                 userId = UUID.randomUUID(),
-            ) to BlogDto::class.java,
+            ),
             BlogEntryDto(
                 persistentDto = initPersistentDto(),
                 blogId = UUID.randomUUID(),
                 creatorName = "author",
-            ) to BlogEntryDto::class.java,
+            ),
             GuestBookDto(
                 persistentDto = initPersistentDto(),
                 title = "the guest book",
                 userId = UUID.randomUUID(),
-            ) to GuestBookDto::class.java,
+            ),
             GuestBookEntryDto(
                 persistentDto = initPersistentDto(),
                 creatorName = "guest",
                 entry = "hello world",
                 guestBookId = UUID.randomUUID(),
-            ) to GuestBookEntryDto::class.java,
+            ),
             UserDto(
                 persistentDto = initPersistentDto(),
                 emailAddress = "somewhat@strange.com",
                 personId = UUID.randomUUID(),
                 username = "strangeuser",
                 userRole = UserRole.MEMBER,
-            ) to UserDto::class.java,
+            ),
             PersonDto(
                 persistentDto = initPersistentDto(),
                 addressId = UUID.randomUUID(),
@@ -108,8 +109,17 @@ class JsonMapperTest {
                 firstName = "first",
                 surname = "last",
                 description = "just a person",
-            ) to PersonDto::class.java,
-        ).map { Arguments.of(Named.of(it.first::class.simpleName!!, it.first), it.second) }
+            ),
+            ChangeAddressCommand(
+                addressId = UUID.randomUUID(),
+                addressLine1 = "line 1",
+                addressLine2 = "line 2",
+                addressLine3 = "line 3",
+                zipCode = "zip code",
+                city = "city",
+                country = "country",
+            ),
+        ).map { Arguments.of(Named.of(it.javaClass.simpleName, it), it.javaClass) }
 
         private fun initPersistentDto(): PersistentDto = PersistentDto(
             id = UUID.randomUUID(),
