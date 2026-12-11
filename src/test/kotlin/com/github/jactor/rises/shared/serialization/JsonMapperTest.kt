@@ -41,8 +41,8 @@ class JsonMapperTest {
         @JvmStatic
         fun initDataForSerialization(): List<Arguments> = listOf(
             CreateUserCommand(
-                addressId = UUID.randomUUID(),
-                personId = UUID.randomUUID(),
+                addressId = UuidV7.generate(),
+                personId = UuidV7.generate(),
                 username = "burn",
                 surname = "stakehouse",
                 emailAddress = "somewhere@ourt.there.com",
@@ -57,61 +57,61 @@ class JsonMapperTest {
                 country = "no",
             ),
             CreateBlogEntryCommand(
-                blogId = UUID.randomUUID(),
+                blogId = UuidV7.generate(),
                 creatorName = "me",
                 entry = "life is good",
             ),
             CreateGuestBookCommand(
                 title = "once upon a time",
-                userId = UUID.randomUUID(),
+                userId = UuidV7.generate(),
             ),
             CreateGuestBookEntryCommand(
-                guestBookId = UUID.randomUUID(),
+                guestBookId = UuidV7.generate(),
                 creatorName = "visitor",
                 entry = "nice place you have here",
             ),
             UpdateBlogTitleCommand(
-                blogId = UUID.randomUUID(),
+                blogId = UuidV7.generate(),
                 title = "a new dawn",
             ),
             BlogDto(
                 persistentDto = initPersistentDto(),
                 title = "my blog",
-                userId = UUID.randomUUID(),
+                userId = UuidV7.generate(),
             ),
             BlogEntryDto(
                 persistentDto = initPersistentDto(),
-                blogId = UUID.randomUUID(),
+                blogId = UuidV7.generate(),
                 creatorName = "author",
             ),
             GuestBookDto(
                 persistentDto = initPersistentDto(),
                 title = "the guest book",
-                userId = UUID.randomUUID(),
+                userId = UuidV7.generate(),
             ),
             GuestBookEntryDto(
                 persistentDto = initPersistentDto(),
                 creatorName = "guest",
                 entry = "hello world",
-                guestBookId = UUID.randomUUID(),
+                guestBookId = UuidV7.generate(),
             ),
             UserDto(
                 persistentDto = initPersistentDto(),
                 emailAddress = "somewhat@strange.com",
-                personId = UUID.randomUUID(),
+                personId = UuidV7.generate(),
                 username = "strangeuser",
                 userRole = UserRole.MEMBER,
             ),
             PersonDto(
                 persistentDto = initPersistentDto(),
-                addressId = UUID.randomUUID(),
+                addressId = UuidV7.generate(),
                 locale = "en",
                 firstName = "first",
                 surname = "last",
                 description = "just a person",
             ),
             ChangeAddressCommand(
-                addressId = UUID.randomUUID(),
+                addressId = UuidV7.generate(),
                 addressLine1 = "line 1",
                 addressLine2 = "line 2",
                 addressLine3 = "line 3",
@@ -122,7 +122,7 @@ class JsonMapperTest {
         ).map { Arguments.of(Named.of(it.javaClass.simpleName, it), it.javaClass) }
 
         private fun initPersistentDto(): PersistentDto = PersistentDto(
-            id = UUID.randomUUID(),
+            id = UuidV7.generate(),
             createdBy = "creator",
             modifiedBy = "modifier",
             timeOfCreation = LocalDateTime.now().roundDownToMinute(),
