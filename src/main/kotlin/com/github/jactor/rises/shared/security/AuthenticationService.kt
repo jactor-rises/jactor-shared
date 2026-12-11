@@ -35,7 +35,7 @@ class AuthenticationServiceBean(
             val passwordMatches = passwordEncoder.matches(password, jactorPasswordHash)
 
             passwordMatches.whenTrue {
-                val tokenId = UUID.randomUUID()
+                val tokenId = UuidV7.generate()
                 JwtToken(
                     id = tokenId,
                     tokenValue = createToken(),
