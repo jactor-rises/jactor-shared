@@ -19,6 +19,7 @@ dependencies {
     implementation(libs.jackson.module.kotlin)
     implementation(libs.spring.security.crypto)
     implementation(libs.spring.security.oauth2.jose)
+    implementation(libs.uuid.generator)
 
     testImplementation(libs.assertk)
     testImplementation(libs.junit.jupiter)

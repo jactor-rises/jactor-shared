@@ -8,6 +8,7 @@ ktlint = "14.2.0"
 mockk = "1.14.13"
 spring-boot = "4.2.0"
 swagger-api = "2.2.56"
+java-uuid-generator = "5.2.0"
 versions-plugin = "0.67.0"
 
 [libraries]
@@ -18,6 +19,7 @@ spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-depe
 spring-security-crypto = { module = "org.springframework.security:spring-security-crypto" }
 spring-security-oauth2-jose = { module = "org.springframework.security:spring-security-oauth2-jose" }
 swagger-annotations = { module = "io.swagger.core.v3:swagger-annotations-jakarta", version.ref = "swagger-api" }
+uuid-generator = { module = "com.fasterxml.uuid:java-uuid-generator", version.ref = "java-uuid-generator" }
 
 # test
 assertk = { module = "com.willowtreeapps.assertk:assertk-jvm", version.ref = "assertk" }

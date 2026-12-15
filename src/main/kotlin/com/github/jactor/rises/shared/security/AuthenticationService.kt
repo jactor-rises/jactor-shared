@@ -1,5 +1,6 @@
 package com.github.jactor.rises.shared.security
 
+import com.github.jactor.rises.shared.UuidV7
 import com.github.jactor.rises.shared.whenTrue
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm
@@ -20,7 +21,7 @@ class AuthenticationServiceBean(
     private val passwordEncoder: PasswordEncoder,
     private val jwtEncoder: JwtEncoder,
     private var issuedTimestamp: () -> Instant = { Instant.now() },
-    private var uuidV7provider: () -> UUID = { UUID.randomUUID() },
+    private var uuidV7provider: () -> UUID = { UuidV7.generate() },
 ) : AuthenticationService {
     init {
         require(SecurityConfig.BCryptHash.matches(jactorPasswordHash)) {
