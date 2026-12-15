@@ -20,6 +20,7 @@ class AuthenticationServiceBean(
     private val passwordEncoder: PasswordEncoder,
     private val jwtEncoder: JwtEncoder,
     private var issuedTimestamp: () -> Instant = { Instant.now() },
+    private var uuidV7provider: () -> UUID = { UUID.randomUUID() },
 ) : AuthenticationService {
     init {
         require(SecurityConfig.BCryptHash.matches(jactorPasswordHash)) {
@@ -35,7 +36,7 @@ class AuthenticationServiceBean(
             val passwordMatches = passwordEncoder.matches(password, jactorPasswordHash)
 
             passwordMatches.whenTrue {
-                val tokenId = UuidV7.generate()
+                val tokenId = uuidV7provider.invoke()
                 JwtToken(
                     id = tokenId,
                     tokenValue = createToken(),
