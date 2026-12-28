@@ -8,7 +8,7 @@ ktlint = "15.0.1"
 mockk = "1.14.13"
 spring-boot = "4.2.1"
 swagger-api = "2.2.56"
-java-uuid-generator = "5.2.0"
+java-uuid-generator = "5.2.1"
 versions-plugin = "0.67.0"
 
 [libraries]
